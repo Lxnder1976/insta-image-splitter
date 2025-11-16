@@ -5,6 +5,7 @@ Teilt ein 6480px breites Bild in 6 Bilder à 1080px Breite
 """
 
 import os
+import shutil
 from pathlib import Path
 from PIL import Image
 from datetime import datetime
@@ -138,7 +139,7 @@ def split_image(image_path, title):
         segment_width = width // num_segments
     
     # Ausgabeverzeichnis erstellen
-    base_dir = Path("/Users/alex/Praxis-Buchmann/Insta/Karussels")
+    base_dir = Path("/Users/alex/Library/Mobile Documents/com~apple~CloudDocs/Praxis-Buchmann/Insta/Karussels")
     output_folder = base_dir / title
     output_folder.mkdir(parents=True, exist_ok=True)
     
@@ -160,6 +161,17 @@ def split_image(image_path, title):
         # Speichern
         segment.save(output_path, quality=95)
         print(f"  ✓ Gespeichert: {output_path.name}")
+    
+    # Originalbild schließen vor dem Verschieben
+    img.close()
+    
+    # Originalbild in den Ordner verschieben
+    original_extension = image_path.suffix
+    original_destination = output_folder / f"{title}{original_extension}"
+    
+    print(f"\nVerschiebe Originalbild...")
+    shutil.move(str(image_path), str(original_destination))
+    print(f"  ✓ Originalbild verschoben: {original_destination.name}")
     
     print(f"\n✅ Fertig! {num_segments} Bilder wurden erstellt.")
     print(f"📁 Speicherort: {output_folder}")
